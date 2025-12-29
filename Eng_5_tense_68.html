@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Kru Pai Classroom – 5 Tenses Guide</title>
+  <style>
+    :root{
+      --bg1:#0b4fd6;
+      --bg2:#00b7ff;
+      --card:rgba(255,255,255,.92);
+      --text:#102a43;
+      --muted:#52606d;
+      --accent:#ffd400;
+      --accent2:#ffea61;
+      --good:#0aa66a;
+      --bad:#e23d3d;
+      --shadow: 0 16px 45px rgba(0,0,0,.18);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 15% 10%, rgba(255,212,0,.35), transparent 55%),
+        radial-gradient(900px 700px at 85% 25%, rgba(255,255,255,.25), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      padding:18px;
+    }
+    .wrap{max-width:1100px;margin:0 auto}
+    .topbar{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:14px 16px;border-radius:var(--radius);
+      background:rgba(255,255,255,.16);
+      border:1px solid rgba(255,255,255,.28);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.12);
+    }
+    .brand{display:flex;gap:10px;align-items:center;color:#fff;}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, var(--accent), #fff);
+      color:#0b4fd6;font-weight:900;
+      box-shadow: 0 10px 22px rgba(0,0,0,.18);
+    }
+    .brand h1{font-size:16px;margin:0;line-height:1.1}
+    .brand p{margin:2px 0 0 0;font-size:12px;opacity:.9}
+    .userbox{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end;color:#fff;}
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.26);
+      font-size:13px;
+    }
+    .pill b{color:#fff}
+    .btn{
+      appearance:none;border:0;cursor:pointer;
+      padding:11px 14px;border-radius:14px;
+      font-weight:800;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      color:#1a1a1a;
+      box-shadow: 0 12px 0 rgba(0,0,0,.12);
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+    .btn:active{transform: translateY(2px); box-shadow: 0 10px 0 rgba(0,0,0,.12);}
+    .btn.secondary{
+      background:rgba(255,255,255,.18);
+      color:#fff;
+      border:1px solid rgba(255,255,255,.35);
+      box-shadow:none;
+      font-weight:800;
+    }
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 340px 1fr;
+      gap:14px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      border:1px solid rgba(255,255,255,.35);
+    }
+    .homeTitle{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:14px;border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+      border:1px solid rgba(255,255,255,.5);
+    }
+    .homeTitle h2{margin:0;font-size:18px}
+    .homeTitle p{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+    .toc{display:grid;gap:10px;margin-top:12px}
+    .toc button{
+      width:100%;
+      text-align:left;
+      display:flex;justify-content:space-between;align-items:center;
+      padding:12px 12px;border-radius:16px;
+      border:1px solid rgba(16,42,67,.10);
+      background:#fff;
+      cursor:pointer;
+      font-weight:900;
+      transition: transform .08s ease;
+    }
+    .toc button:active{transform: scale(.99)}
+    .badge{
+      font-size:12px;font-weight:900;
+      padding:6px 10px;border-radius:999px;
+      background: rgba(255,212,0,.22);
+      border:1px solid rgba(255,212,0,.55);
+    }
+    .contentHeader{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .contentHeader h2{margin:0;font-size:20px}
+    .contentHeader .sub{margin:4px 0 0 0;color:var(--muted);font-size:13px}
+    .navRow{display:flex;gap:10px;flex-wrap:wrap}
+    .sectionTabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 10px 0;}
+    .tab{
+      padding:10px 12px;border-radius:999px;border:1px solid rgba(16,42,67,.12);
+      background:#fff;cursor:pointer;font-weight:900;color:var(--text);
+    }
+    .tab.active{
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-color: rgba(0,0,0,.08);
+    }
+    .panel{display:none}
+    .panel.active{display:block}
+    .kblock{
+      background:rgba(11,79,214,.06);
+      border:1px solid rgba(11,79,214,.12);
+      border-radius:16px;
+      padding:12px;
+      margin:10px 0;
+    }
+    .kblock h3{margin:0 0 8px 0;font-size:15px}
+
+    .formGrid{display:grid;gap:10px;margin-top:10px}
+    .formCard{
+      background:#fff;border:1px solid rgba(16,42,67,.10);
+      border-radius:16px;padding:12px;
+    }
+    .formHead{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .formHead b{font-size:14px}
+    .pattern{
+      font-weight:1000;
+      background: rgba(255,212,0,.18);
+      border: 1px solid rgba(255,212,0,.40);
+      padding:8px 10px;border-radius:14px;
+      margin-top:8px;
+    }
+    .exWrap{margin-top:10px;display:grid;gap:10px}
+    .exLine{
+      background: rgba(11,79,214,.05);
+      border: 1px solid rgba(11,79,214,.10);
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .en{font-weight:1000}
+    .th{margin-top:4px;color:var(--muted);font-weight:800}
+
+    ul{margin:8px 0 0 18px}
+    li{margin:6px 0}
+
+    .exList{display:grid;gap:10px;margin-top:10px;}
+    .exItem{
+      background:#fff;border-radius:14px;padding:10px 12px;
+      border:1px solid rgba(16,42,67,.10);
+    }
+    .exItem .en{font-weight:1000}
+    .exItem .th{margin-top:6px;color:var(--muted);font-weight:800}
+
+    /* ✅ Time markers chips with Thai translation under each */
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .chipMark{
+      background: rgba(255,212,0,.16);
+      border:1px solid rgba(255,212,0,.42);
+      padding:10px 12px;border-radius:16px;
+      font-weight:1000;
+      min-width: 160px;
+    }
+    .chipMark .enMark{display:block}
+    .chipMark .thMark{
+      display:block;
+      margin-top:6px;
+      font-weight:900;
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    .qCard{background:#fff;border:1px solid rgba(16,42,67,.10);border-radius:16px;padding:12px;margin:10px 0;}
+    .qTop{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+    .qTop b{font-size:14px}
+    .hint{color:var(--muted);font-size:12px}
+    .words{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+    .wbtn{
+      border:1px solid rgba(16,42,67,.14);
+      background: rgba(255,212,0,.16);
+      padding:10px 12px;border-radius:999px;
+      cursor:pointer;font-weight:900;
+      transition: transform .06s ease;
+      user-select:none;
+    }
+    .wbtn:active{transform: scale(.98)}
+    .wbtn.used{opacity:.35;background: rgba(200,200,200,.22);cursor:default;}
+    .build{
+      min-height:48px;margin-top:10px;border-radius:14px;
+      border:2px dashed rgba(11,79,214,.32);
+      background: rgba(11,79,214,.05);
+      padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    }
+    .chipBuilt{
+      background:#fff;border:1px solid rgba(16,42,67,.10);
+      padding:8px 10px;border-radius:999px;
+      font-weight:900;display:inline-flex;gap:6px;align-items:center;
+    }
+    .chipBuilt button{border:0;background:transparent;cursor:pointer;font-weight:900;color:var(--bad);}
+    .qActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .mini{
+      padding:10px 12px;border-radius:14px;
+      border:1px solid rgba(16,42,67,.12);
+      background:#fff;cursor:pointer;font-weight:900;
+    }
+    .mini.primary{
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      border-color: rgba(0,0,0,.08);
+    }
+    .result{margin-top:8px;font-weight:900;padding:10px 12px;border-radius:14px;display:none;}
+    .result.good{display:block;background: rgba(10,166,106,.12); border:1px solid rgba(10,166,106,.35); color: var(--good);}
+    .result.bad{display:block;background: rgba(226,61,61,.12); border:1px solid rgba(226,61,61,.35); color: var(--bad);}
+    .footerNote{margin-top:10px;color:var(--muted);font-size:12px}
+    .hr{height:1px;background:rgba(16,42,67,.10);margin:12px 0}
+    .nameInput{
+      width:100%;padding:12px 14px;border-radius:16px;
+      border:1px solid rgba(16,42,67,.14);
+      font-size:16px;outline:none;
+    }
+    .bigTitle{
+      color:#fff;font-weight:1000;letter-spacing:.3px;
+      margin:16px 0 0 0;font-size:18px;
+      text-shadow: 0 10px 26px rgba(0,0,0,.18);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo">KP</div>
+        <div>
+          <h1>Kru Pai Classroom – 5 Tenses Guide</h1>
+          <p>อ่านทีละ tense • ไม่ปนกัน • ฝึกเรียงประโยคท้ายบท</p>
+        </div>
+      </div>
+      <div class="userbox">
+        <div class="pill">👤 ผู้อ่าน: <b id="readerName">ยังไม่ลงชื่อ</b></div>
+        <button class="btn secondary" id="goHomeBtn">🏠 หน้าแรก</button>
+      </div>
+    </div>
+
+    <h2 class="bigTitle">ธีมฟ้า–เหลืองสดใส ☀️💙 พร้อมกดอ่าน PDF ได้ในอนาคต</h2>
+
+    <div class="grid">
+      <div class="card" id="homeCard">
+        <div class="homeTitle">
+          <div>
+            <h2>เริ่มอ่าน 5 Tenses</h2>
+            <p>ลงชื่อผู้อ่าน แล้วเลือก tense ที่ต้องการเรียน</p>
+          </div>
+          <span class="badge">อ่านเป็นชุด</span>
+        </div>
+
+        <div class="hr"></div>
+
+        <label style="font-weight:900;">ชื่อผู้อ่าน (Nickname)</label>
+        <input class="nameInput" id="nameInput" placeholder="พิมพ์ชื่อเล่น..." />
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn" id="saveNameBtn">✅ บันทึกชื่อ</button>
+          <button class="btn secondary" id="clearNameBtn">ล้างชื่อ</button>
+        </div>
+
+        <div class="hr"></div>
+
+        <div style="font-weight:1000;margin-bottom:8px;">เมนูภาพรวม (กดเพื่อเข้าเนื้อหา)</div>
+        <div class="toc" id="toc"></div>
+
+        <p class="footerNote">หมายเหตุ: ตอนนี้เป็น HTML สำหรับอ่านและฝึกเรียงประโยค — ถ้าต้องการ “ปุ่มลิงก์ PDF” ใส่เพิ่มได้ภายหลังได้เลย</p>
+      </div>
+
+      <div class="card" id="contentCard" style="display:none;">
+        <div class="contentHeader">
+          <div>
+            <h2 id="tenseTitle">—</h2>
+            <p class="sub" id="tenseSubtitle">—</p>
+          </div>
+          <div class="navRow">
+            <button class="btn secondary" id="prevTenseBtn">⬅️ ก่อนหน้า</button>
+            <button class="btn secondary" id="nextTenseBtn">ถัดไป ➡️</button>
+          </div>
+        </div>
+
+        <div class="sectionTabs" id="tabs"></div>
+        <div id="panels"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const TENSES = [
+  {
+    id: "present_simple",
+    name: "Present Simple",
+    th: "ปัจจุบันธรรมดา (Present Simple)",
+    subtitle: "ใช้พูด “ความจริง / กิจวัตร / ความชอบ / ตารางเวลา”",
+    usage: [
+      "พูดเรื่อง “ทำเป็นประจำ” เช่น every day, every week",
+      "พูด “ความจริงทั่วไป” เช่น Water boils at 100°C.",
+      "พูด “ความชอบ/ไม่ชอบ” เช่น I like..., She hates...",
+      "ตารางเวลา/เวลาเรียน/รถออก (แม้เป็นอนาคต) เช่น The bus leaves at 7 a.m."
+    ],
+    ses: [
+      "เติม s/es เมื่อประธานเป็น he / she / it หรือชื่อเอกพจน์ (Ben, Emma ฯลฯ)",
+      "กฎจำง่าย:",
+      "• ส่วนมากเติม -s: play → plays, read → reads",
+      "• เติม -es เมื่อจบด้วย s, ss, sh, ch, x, o: watch → watches, go → goes",
+      "• ถ้าลงท้ายด้วยพยัญชนะ + y เปลี่ยน y เป็น ies: study → studies",
+      "• ถ้าลงท้ายด้วยสระ + y เติม s ได้เลย: play → plays"
+    ],
+    // ✅ Markers now as objects with Thai translation
+    markers: [
+      {en:"every day / every week", th:"ทุกวัน / ทุกสัปดาห์"},
+      {en:"always / usually / often", th:"เสมอ / โดยปกติ / บ่อย ๆ"},
+      {en:"sometimes", th:"บางครั้ง"},
+      {en:"never", th:"ไม่เคย"},
+      {en:"on Mondays / on Sundays", th:"ในวันจันทร์ / วันอาทิตย์"},
+      {en:"in the morning / at night", th:"ตอนเช้า / ตอนกลางคืน"}
+    ],
+    examples: [
+      {en:"I study English every day.", th:"ฉันเรียนภาษาอังกฤษทุกวัน"},
+      {en:"She walks to school.", th:"เธอเดินไปโรงเรียน"},
+      {en:"He plays football on Sundays.", th:"เขาเล่นฟุตบอลทุกวันอาทิตย์"},
+      {en:"We live in Thailand.", th:"พวกเราอาศัยอยู่ในประเทศไทย"},
+      {en:"My mom cooks dinner every evening.", th:"แม่ของฉันทำอาหารเย็นทุกเย็น"},
+      {en:"The sun rises in the east.", th:"ดวงอาทิตย์ขึ้นทางทิศตะวันออก"},
+      {en:"Does Ben like milk?", th:"เบนชอบนมไหม"},
+      {en:"Emma doesn’t watch TV at night.", th:"เอ็มม่าไม่ดูทีวีตอนกลางคืน"},
+      {en:"Do they go to the library?", th:"พวกเขาไปห้องสมุดไหม"},
+      {en:"The class starts at 8:30.", th:"ชั้นเรียนเริ่มตอน 8:30"}
+    ],
+    orderQs: [
+      {th:"เรียงให้เป็นประโยคบอกเล่า", answer:"She reads books every night.", words:["She","reads","books","every","night."]},
+      {th:"เรียงให้เป็นคำถาม", answer:"Do you like pizza?", words:["Do","you","like","pizza?"]},
+      {th:"เรียงให้เป็นปฏิเสธ", answer:"He does not play games on weekdays.", words:["He","does","not","play","games","on","weekdays."]},
+      {th:"เรียงให้เป็นประโยคบอกเล่า", answer:"My dad drives to work.", words:["My","dad","drives","to","work."]},
+      {th:"เรียงให้เป็นคำถาม", answer:"Does Emma study after school?", words:["Does","Emma","study","after","school?"]},
+      {th:"เรียงให้เป็นประโยคบอกเล่า", answer:"We usually eat rice.", words:["We","usually","eat","rice."]},
+      {th:"เรียงให้เป็นปฏิเสธ", answer:"They do not watch scary movies.", words:["They","do","not","watch","scary","movies."]},
+      {th:"เรียงให้เป็น WH-Question", answer:"Where do you live?", words:["Where","do","you","live?"]},
+      {th:"เรียงให้เป็นประโยคบอกเล่า", answer:"The train arrives at six.", words:["The","train","arrives","at","six."]},
+      {th:"เรียงให้เป็นคำถาม", answer:"Do we have math today?", words:["Do","we","have","math","today?"]}
+    ]
+  },
+
+  {
+    id: "present_continuous",
+    name: "Present Continuous",
+    th: "ปัจจุบันกำลังกระทำ (Present Continuous)",
+    subtitle: "ใช้พูด “กำลังทำอยู่ตอนนี้ / ช่วงนี้ / แผนใกล้ ๆ”",
+    usage: [
+      "เหตุการณ์ที่กำลังเกิดตอนนี้ เช่น now, right now, at the moment",
+      "สิ่งที่ทำ “ช่วงนี้” เช่น these days, this week",
+      "เหตุการณ์ชั่วคราว เช่น I’m staying with my aunt.",
+      "แผนใกล้ ๆ (นัดหมาย) เช่น I’m meeting my friend tomorrow."
+    ],
+    ses: [
+      "Tense นี้ไม่ใช้ s/es กับกริยา (เพราะใช้ is/are/am ช่วยอยู่แล้ว)",
+      "จำให้แม่น: เขียนเป็น ‘be + V-ing’",
+      "การเติม -ing แบบสั้น ๆ:",
+      "• ส่วนมากเติม -ing: play → playing",
+      "• ลงท้าย e ตัด e: make → making",
+      "• พยางค์เดียว CVC บางคำเพิ่มตัวสะกด: run → running"
+    ],
+    markers: [
+      {en:"now / right now", th:"ตอนนี้ / เดี๋ยวนี้"},
+      {en:"at the moment", th:"ในขณะนี้"},
+      {en:"these days / this week", th:"ช่วงนี้ / สัปดาห์นี้"},
+      {en:"today", th:"วันนี้"},
+      {en:"currently", th:"ปัจจุบันนี้"},
+      {en:"look! / listen!", th:"ดูสิ! / ฟังสิ!"}
+    ],
+    examples: [
+      {en:"I am studying right now.", th:"ฉันกำลังเรียนอยู่ตอนนี้"},
+      {en:"She is cooking lunch.", th:"เธอกำลังทำอาหารกลางวัน"},
+      {en:"They are playing in the yard.", th:"พวกเขากำลังเล่นอยู่ในสนาม"},
+      {en:"We are learning English these days.", th:"พวกเรากำลังเรียนภาษาอังกฤษช่วงนี้"},
+      {en:"He is not watching TV.", th:"เขาไม่ได้กำลังดูทีวี"},
+      {en:"Are you listening to me?", th:"คุณกำลังฟังฉันอยู่ไหม"},
+      {en:"What are they doing?", th:"พวกเขากำลังทำอะไรอยู่"},
+      {en:"My sister is reading a comic.", th:"พี่สาวของฉันกำลังอ่านการ์ตูน"},
+      {en:"I’m meeting my teacher tomorrow.", th:"ฉันจะไปเจอครูพรุ่งนี้ (นัดหมายใกล้ ๆ)"},
+      {en:"The baby is crying.", th:"ทารกกำลังร้องไห้"}
+    ],
+    orderQs: [
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"They are playing football now.", words:["They","are","playing","football","now."]},
+      {th:"เรียงเป็นประโยคปฏิเสธ", answer:"He is not sleeping.", words:["He","is","not","sleeping."]},
+      {th:"เรียงเป็นคำถาม", answer:"Are you studying right now?", words:["Are","you","studying","right","now?"]},
+      {th:"เรียงเป็น WH-Question", answer:"What is she doing?", words:["What","is","she","doing?"]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"I am writing my homework.", words:["I","am","writing","my","homework."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"We are having dinner.", words:["We","are","having","dinner."]},
+      {th:"เรียงเป็นคำถาม", answer:"Is Ben running fast?", words:["Is","Ben","running","fast?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"They are not waiting.", words:["They","are","not","waiting."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"The kids are laughing.", words:["The","kids","are","laughing."]},
+      {th:"เรียงเป็นคำถาม", answer:"Are we going home now?", words:["Are","we","going","home","now?"]}
+    ]
+  },
+
+  {
+    id: "past_simple",
+    name: "Past Simple",
+    th: "อดีตธรรมดา (Past Simple)",
+    subtitle: "ใช้พูด “เหตุการณ์ที่เกิดและจบแล้วในอดีต”",
+    usage: [
+      "เหตุการณ์เกิดแล้วจบแล้ว เช่น yesterday, last week, ago, in 2020",
+      "เล่าเรื่องอดีต/ประสบการณ์ที่ระบุเวลา",
+      "เหตุการณ์ต่อเนื่องในอดีต เช่น First..., then..., after that..."
+    ],
+    ses: [
+      "Tense นี้ไม่ใช้ s/es (เพราะใช้รูป V2 หรือ did)",
+      "จำ: ประโยคปฏิเสธ/คำถาม ต้องกลับไปใช้ V1 (did + V1)"
+    ],
+    markers: [
+      {en:"yesterday", th:"เมื่อวาน"},
+      {en:"last night / last week / last year", th:"เมื่อคืน / สัปดาห์ที่แล้ว / ปีที่แล้ว"},
+      {en:"ago (two days ago)", th:"ที่แล้ว (เช่น 2 วันที่แล้ว)"},
+      {en:"in 2020 / in the past", th:"ในปี 2020 / ในอดีต"},
+      {en:"when I was...", th:"ตอนที่ฉันเป็น..."},
+      {en:"then / after that", th:"แล้วก็ / หลังจากนั้น"}
+    ],
+    examples: [
+      {en:"I visited my grandma yesterday.", th:"ฉันไปเยี่ยมคุณยายเมื่อวาน"},
+      {en:"She watched a movie last night.", th:"เธอดูหนังเมื่อคืน"},
+      {en:"They played basketball after school.", th:"พวกเขาเล่นบาสหลังเลิกเรียน"},
+      {en:"We studied for the test.", th:"พวกเราอ่านหนังสือสอบ"},
+      {en:"He didn’t go to the market.", th:"เขาไม่ได้ไปตลาด"},
+      {en:"Did you eat breakfast?", th:"คุณกินอาหารเช้าไหม"},
+      {en:"What did Emma buy?", th:"เอ็มม่าซื้ออะไร"},
+      {en:"Ben cleaned his room.", th:"เบนทำความสะอาดห้องของเขา"},
+      {en:"My dad drove home late.", th:"พ่อของฉันขับรถกลับบ้านดึก"},
+      {en:"The class started at 9 a.m. yesterday.", th:"ชั้นเรียนเริ่มตอน 9 โมงเมื่อวาน"}
+    ],
+    orderQs: [
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"I visited the zoo yesterday.", words:["I","visited","the","zoo","yesterday."]},
+      {th:"เรียงเป็นคำถาม", answer:"Did you see the cat?", words:["Did","you","see","the","cat?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"She did not eat lunch.", words:["She","did","not","eat","lunch."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"We watched a funny show.", words:["We","watched","a","funny","show."]},
+      {th:"เรียงเป็น WH-Question", answer:"Where did he go?", words:["Where","did","he","go?"]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"They played in the rain.", words:["They","played","in","the","rain."]},
+      {th:"เรียงเป็นคำถาม", answer:"Did Emma study last night?", words:["Did","Emma","study","last","night?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"I did not sleep early.", words:["I","did","not","sleep","early."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"Ben wrote a short story.", words:["Ben","wrote","a","short","story."]},
+      {th:"เรียงเป็น WH-Question", answer:"What did they watch?", words:["What","did","they","watch?"]}
+    ]
+  },
+
+  {
+    id: "future_simple",
+    name: "Future Simple (will)",
+    th: "อนาคต (Future Simple – will)",
+    subtitle: "ใช้พูด “จะ…/คาดว่า…/ตัดสินใจทันที/สัญญา”",
+    usage: [
+      "คาดการณ์: It will rain tomorrow.",
+      "ตัดสินใจทันที: I will help you!",
+      "สัญญา/เสนอ: I’ll call you later.",
+      "อนาคตทั่วไป: We will travel next month."
+    ],
+    ses: [
+      "Tense นี้ไม่ใช้ s/es (เพราะใช้ will + V1)",
+      "จำ: will ตามด้วยกริยาช่อง 1 เสมอ"
+    ],
+    markers: [
+      {en:"tomorrow", th:"พรุ่งนี้"},
+      {en:"next week / next month / next year", th:"สัปดาห์หน้า / เดือนหน้า / ปีหน้า"},
+      {en:"later", th:"ทีหลัง"},
+      {en:"soon", th:"เร็ว ๆ นี้"},
+      {en:"in the future", th:"ในอนาคต"},
+      {en:"I think / probably", th:"ฉันคิดว่า / น่าจะ (คาดการณ์)"}
+    ],
+    examples: [
+      {en:"I will study tonight.", th:"ฉันจะอ่านหนังสือคืนนี้"},
+      {en:"She will help her mom.", th:"เธอจะช่วยแม่ของเธอ"},
+      {en:"They will play after dinner.", th:"พวกเขาจะเล่นหลังอาหารเย็น"},
+      {en:"We will visit the museum next week.", th:"พวกเราจะไปพิพิธภัณฑ์สัปดาห์หน้า"},
+      {en:"He won’t be late.", th:"เขาจะไม่สาย"},
+      {en:"Will you join us?", th:"คุณจะมาร่วมกับพวกเราไหม"},
+      {en:"What will you do tomorrow?", th:"พรุ่งนี้คุณจะทำอะไร"},
+      {en:"I’ll call you later.", th:"ฉันจะโทรหาคุณทีหลัง"},
+      {en:"It will be sunny.", th:"อากาศจะเป็นแดด"},
+      {en:"Ben will clean his desk.", th:"เบนจะทำความสะอาดโต๊ะของเขา"}
+    ],
+    orderQs: [
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"I will do my homework tonight.", words:["I","will","do","my","homework","tonight."]},
+      {th:"เรียงเป็นคำถาม", answer:"Will you come with me?", words:["Will","you","come","with","me?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"She will not forget.", words:["She","will","not","forget."]},
+      {th:"เรียงเป็น WH-Question", answer:"When will we start?", words:["When","will","we","start?"]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"They will play chess.", words:["They","will","play","chess."]},
+      {th:"เรียงเป็นคำถาม", answer:"Will Ben study tomorrow?", words:["Will","Ben","study","tomorrow?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"I won’t go outside.", words:["I","won’t","go","outside."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"We will meet at five.", words:["We","will","meet","at","five."]},
+      {th:"เรียงเป็นคำถาม", answer:"Will it rain today?", words:["Will","it","rain","today?"]},
+      {th:"เรียงเป็น WH-Question", answer:"What will she cook?", words:["What","will","she","cook?"]}
+    ]
+  },
+
+  {
+    id: "present_perfect",
+    name: "Present Perfect",
+    th: "ปัจจุบันสมบูรณ์ (Present Perfect)",
+    subtitle: "ใช้พูด “ทำแล้ว/เคยทำ/ผลลัพธ์ถึงปัจจุบัน” (ไม่เจาะเวลาเฉพาะ)",
+    usage: [
+      "ประสบการณ์: I have been to Bangkok.",
+      "ทำแล้ว ผลยังเกี่ยวกับปัจจุบัน: She has finished her homework.",
+      "เพิ่งทำ: just, already, yet",
+      "ทำต่อเนื่องถึงตอนนี้: for, since (เช่น for 2 years / since 2020)"
+    ],
+    ses: [
+      "Tense นี้ไม่ใช้ s/es ที่กริยา (เพราะใช้ have/has + V3)",
+      "จำ: he/she/it ใช้ has, I/you/we/they ใช้ have"
+    ],
+    markers: [
+      {en:"already", th:"แล้ว"},
+      {en:"just", th:"เพิ่งจะ"},
+      {en:"yet", th:"ยัง (ใช้ในคำถาม/ปฏิเสธ)"},
+      {en:"ever / never", th:"เคย / ไม่เคย"},
+      {en:"for (for 2 years)", th:"เป็นเวลา (เช่น 2 ปี)"},
+      {en:"since (since 2020)", th:"ตั้งแต่ (เช่น ปี 2020)"}
+    ],
+    examples: [
+      {en:"I have finished my homework.", th:"ฉันทำการบ้านเสร็จแล้ว"},
+      {en:"She has eaten breakfast.", th:"เธอกินอาหารเช้าแล้ว"},
+      {en:"They have visited the museum.", th:"พวกเขาไปพิพิธภัณฑ์มาแล้ว"},
+      {en:"We have lived here for two years.", th:"พวกเราอยู่ที่นี่มา 2 ปีแล้ว"},
+      {en:"He has not done the project yet.", th:"เขายังไม่ทำโปรเจกต์เลย"},
+      {en:"Have you ever tried sushi?", th:"คุณเคยลองกินซูชิไหม"},
+      {en:"Emma has just arrived.", th:"เอ็มม่าเพิ่งมาถึง"},
+      {en:"Ben has already cleaned his room.", th:"เบนทำความสะอาดห้องแล้ว"},
+      {en:"I haven’t seen that movie.", th:"ฉันยังไม่ได้ดูหนังเรื่องนั้น"},
+      {en:"How long have you studied English?", th:"คุณเรียนภาษาอังกฤษมานานแค่ไหนแล้ว"}
+    ],
+    orderQs: [
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"I have finished my work.", words:["I","have","finished","my","work."]},
+      {th:"เรียงเป็นคำถาม", answer:"Have you ever been to Japan?", words:["Have","you","ever","been","to","Japan?"]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"She has not eaten yet.", words:["She","has","not","eaten","yet."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"They have visited my school.", words:["They","have","visited","my","school."]},
+      {th:"เรียงเป็น WH-Question", answer:"How long have we lived here?", words:["How","long","have","we","lived","here?"]},
+      {th:"เรียงเป็นคำถาม", answer:"Has Ben done his homework?", words:["Has","Ben","done","his","homework?"]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"We have studied since 2020.", words:["We","have","studied","since","2020."]},
+      {th:"เรียงเป็นปฏิเสธ", answer:"I have not seen it.", words:["I","have","not","seen","it."]},
+      {th:"เรียงเป็นประโยคบอกเล่า", answer:"Emma has just arrived.", words:["Emma","has","just","arrived."]},
+      {th:"เรียงเป็นคำถาม", answer:"Have they finished the game?", words:["Have","they","finished","the","game?"]}
+    ]
+  }
+];
+
+const STRUCTURE_DETAILS = {
+  present_simple: [
+    { title:"🟦 ประโยคบอกเล่า (Affirmative)", pattern:"S + V1 (s/es) + ...",
+      examples:[{en:"He plays football.", th:"เขาเล่นฟุตบอล"},{en:"They play football.", th:"พวกเขาเล่นฟุตบอล"},{en:"She watches TV.", th:"เธอดูทีวี"}]},
+    { title:"🟥 ประโยคปฏิเสธ (Negative)", pattern:"S + do/does not + V1 + ...",
+      examples:[{en:"He does not play football.", th:"เขาไม่เล่นฟุตบอล"},{en:"They do not play football.", th:"พวกเขาไม่เล่นฟุตบอล"},{en:"She doesn’t watch TV.", th:"เธอไม่ดูทีวี"}]},
+    { title:"🟨 ประโยคคำถาม (Yes/No Question)", pattern:"Do/Does + S + V1 + ... ?",
+      examples:[{en:"Does he play football?", th:"เขาเล่นฟุตบอลไหม"},{en:"Do they play football?", th:"พวกเขาเล่นฟุตบอลไหม"},{en:"Does she watch TV?", th:"เธอดูทีวีไหม"}]},
+    { title:"🟩 WH-Question", pattern:"WH + do/does + S + V1 + ... ?",
+      examples:[{en:"Where does he play football?", th:"เขาเล่นฟุตบอลที่ไหน"},{en:"What do they play?", th:"พวกเขาเล่นอะไร"},{en:"When does she watch TV?", th:"เธอดูทีวีเมื่อไหร่"}]}
+  ],
+  present_continuous: [
+    { title:"🟦 ประโยคบอกเล่า (Affirmative)", pattern:"S + am/is/are + V-ing + ...",
+      examples:[{en:"He is playing now.", th:"เขากำลังเล่นอยู่ตอนนี้"},{en:"They are playing now.", th:"พวกเขากำลังเล่นอยู่ตอนนี้"},{en:"I am watching TV.", th:"ฉันกำลังดูทีวี"}]},
+    { title:"🟥 ประโยคปฏิเสธ (Negative)", pattern:"S + am/is/are not + V-ing + ...",
+      examples:[{en:"He is not playing now.", th:"เขาไม่ได้กำลังเล่นอยู่ตอนนี้"},{en:"They are not playing now.", th:"พวกเขาไม่ได้กำลังเล่นอยู่ตอนนี้"},{en:"I’m not watching TV.", th:"ฉันไม่ได้กำลังดูทีวี"}]},
+    { title:"🟨 ประโยคคำถาม (Yes/No Question)", pattern:"Am/Is/Are + S + V-ing + ... ?",
+      examples:[{en:"Is he playing now?", th:"เขากำลังเล่นอยู่ไหม"},{en:"Are they playing now?", th:"พวกเขากำลังเล่นอยู่ไหม"},{en:"Are you watching TV?", th:"คุณกำลังดูทีวีอยู่ไหม"}]},
+    { title:"🟩 WH-Question", pattern:"WH + am/is/are + S + V-ing + ... ?",
+      examples:[{en:"Where is he playing?", th:"เขากำลังเล่นที่ไหน"},{en:"What are they doing?", th:"พวกเขากำลังทำอะไร"},{en:"Why are you watching TV?", th:"ทำไมคุณกำลังดูทีวีอยู่"}]}
+  ],
+  past_simple: [
+    { title:"🟦 ประโยคบอกเล่า (Affirmative)", pattern:"S + V2 + ...",
+      examples:[{en:"He played football yesterday.", th:"เขาเล่นฟุตบอลเมื่อวาน"},{en:"They played football yesterday.", th:"พวกเขาเล่นฟุตบอลเมื่อวาน"},{en:"She watched TV last night.", th:"เธอดูทีวีเมื่อคืน"}]},
+    { title:"🟥 ประโยคปฏิเสธ (Negative)", pattern:"S + did not + V1 + ...",
+      examples:[{en:"He did not play football yesterday.", th:"เขาไม่ได้เล่นฟุตบอลเมื่อวาน"},{en:"They did not play football yesterday.", th:"พวกเขาไม่ได้เล่นฟุตบอลเมื่อวาน"},{en:"She didn’t watch TV last night.", th:"เธอไม่ได้ดูทีวีเมื่อคืน"}]},
+    { title:"🟨 ประโยคคำถาม (Yes/No Question)", pattern:"Did + S + V1 + ... ?",
+      examples:[{en:"Did he play football yesterday?", th:"เขาเล่นฟุตบอลเมื่อวานไหม"},{en:"Did they play football yesterday?", th:"พวกเขาเล่นฟุตบอลเมื่อวานไหม"},{en:"Did she watch TV last night?", th:"เธอดูทีวีเมื่อคืนไหม"}]},
+    { title:"🟩 WH-Question", pattern:"WH + did + S + V1 + ... ?",
+      examples:[{en:"Where did he play football?", th:"เขาเล่นฟุตบอลที่ไหน"},{en:"What did they play?", th:"พวกเขาเล่นอะไร"},{en:"When did she watch TV?", th:"เธอดูทีวีเมื่อไหร่"}]}
+  ],
+  future_simple: [
+    { title:"🟦 ประโยคบอกเล่า (Affirmative)", pattern:"S + will + V1 + ...",
+      examples:[{en:"He will play tomorrow.", th:"เขาจะเล่นพรุ่งนี้"},{en:"They will play tomorrow.", th:"พวกเขาจะเล่นพรุ่งนี้"},{en:"She will watch TV tonight.", th:"เธอจะดูทีวีคืนนี้"}]},
+    { title:"🟥 ประโยคปฏิเสธ (Negative)", pattern:"S + will not (won’t) + V1 + ...",
+      examples:[{en:"He won’t play tomorrow.", th:"เขาจะไม่เล่นพรุ่งนี้"},{en:"They will not play tomorrow.", th:"พวกเขาจะไม่เล่นพรุ่งนี้"},{en:"She won’t watch TV tonight.", th:"เธอจะไม่ดูทีวีคืนนี้"}]},
+    { title:"🟨 ประโยคคำถาม (Yes/No Question)", pattern:"Will + S + V1 + ... ?",
+      examples:[{en:"Will he play tomorrow?", th:"เขาจะเล่นพรุ่งนี้ไหม"},{en:"Will they play tomorrow?", th:"พวกเขาจะเล่นพรุ่งนี้ไหม"},{en:"Will she watch TV tonight?", th:"เธอจะดูทีวีคืนนี้ไหม"}]},
+    { title:"🟩 WH-Question", pattern:"WH + will + S + V1 + ... ?",
+      examples:[{en:"Where will he play tomorrow?", th:"เขาจะเล่นที่ไหนพรุ่งนี้"},{en:"What will they play?", th:"พวกเขาจะเล่นอะไร"},{en:"When will she watch TV?", th:"เธอจะดูทีวีเมื่อไหร่"}]}
+  ],
+  present_perfect: [
+    { title:"🟦 ประโยคบอกเล่า (Affirmative)", pattern:"S + have/has + V3 + ...",
+      examples:[{en:"He has played football.", th:"เขาได้เล่นฟุตบอลแล้ว"},{en:"They have played football.", th:"พวกเขาได้เล่นฟุตบอลแล้ว"},{en:"She has watched TV.", th:"เธอได้ดูทีวีแล้ว"}]},
+    { title:"🟥 ประโยคปฏิเสธ (Negative)", pattern:"S + have/has not + V3 + ...",
+      examples:[{en:"He has not played football yet.", th:"เขายังไม่ได้เล่นฟุตบอล"},{en:"They haven’t played football yet.", th:"พวกเขายังไม่ได้เล่นฟุตบอล"},{en:"She has not watched TV yet.", th:"เธอยังไม่ได้ดูทีวี"}]},
+    { title:"🟨 ประโยคคำถาม (Yes/No Question)", pattern:"Have/Has + S + V3 + ... ?",
+      examples:[{en:"Has he played football?", th:"เขาเล่นฟุตบอลแล้วหรือยัง"},{en:"Have they played football?", th:"พวกเขาเล่นฟุตบอลแล้วหรือยัง"},{en:"Has she watched TV?", th:"เธอดูทีวีแล้วหรือยัง"}]},
+    { title:"🟩 WH-Question", pattern:"WH + have/has + S + V3 + ... ?",
+      examples:[{en:"Where has he played football?", th:"เขาเคยเล่นฟุตบอลที่ไหน"},{en:"What have they played?", th:"พวกเขาเคยเล่นอะไร"},{en:"How long has she watched TV today?", th:"วันนี้เธอดูทีวีนานแค่ไหนแล้ว"}]}
+  ]
+};
+
+const TAB_DEFS = [
+  {key:"structure", label:"1) โครงสร้าง"},
+  {key:"usage", label:"2) การนำไปใช้"},
+  {key:"ses", label:"3) การเติม s/es"},
+  {key:"markers", label:"4) คำชี้บ่งกาล"},
+  {key:"examples", label:"5) ตัวอย่าง 10 (แปลไทย)"},
+  {key:"order", label:"6) เรียงประโยค 10 ข้อ"}
+];
+
+let currentIndex = 0;
+let activeTab = "structure";
+
+const $ = (id)=>document.getElementById(id);
+
+function setReaderNameUI(){
+  const name = localStorage.getItem("kp_reader_name") || "";
+  $("readerName").textContent = name ? name : "ยังไม่ลงชื่อ";
+  $("nameInput").value = name;
+}
+
+function showHome(){
+  $("homeCard").style.display = "";
+  $("contentCard").style.display = "none";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function showTense(index){
+  currentIndex = Math.max(0, Math.min(TENSES.length-1, index));
+  const t = TENSES[currentIndex];
+
+  $("tenseTitle").textContent = `💙 ${t.th}`;
+  $("tenseSubtitle").textContent = `${t.subtitle} • (English name: ${t.name})`;
+
+  const tabsEl = $("tabs");
+  tabsEl.innerHTML = "";
+  TAB_DEFS.forEach(td=>{
+    const b = document.createElement("button");
+    b.className = "tab" + (td.key === activeTab ? " active":"");
+    b.textContent = td.label;
+    b.onclick = ()=>{ activeTab = td.key; renderPanels(); };
+    tabsEl.appendChild(b);
+  });
+
+  renderPanels();
+
+  $("homeCard").style.display = "none";
+  $("contentCard").style.display = "";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function escapeHtml(str){
+  return String(str).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function norm(s){ return s.trim().replace(/\s+/g," "); }
+
+/* ✅ Removed "target answer" from UI (no hint line) */
+function renderOrderQuestion(tenseId, idx, q){
+  const w = shuffle(q.words);
+  const qid = `${tenseId}_q${idx}`;
+  return `
+    <div class="qCard" data-qid="${qid}">
+      <div class="qTop">
+        <b>ข้อ ${idx+1}/10 — ${escapeHtml(q.th)}</b>
+        <span class="hint">ลองเรียงให้ถูกต้องด้วยตัวเองนะ 💪✨</span>
+      </div>
+
+      <div class="words" data-role="words">
+        ${w.map((word,wi)=>`
+          <div class="wbtn" data-word="${escapeHtml(word)}" data-index="${wi}">${escapeHtml(word)}</div>
+        `).join("")}
+      </div>
+
+      <div class="build" data-role="build">
+        <span class="hint">คลิกคำเพื่อสร้างประโยค...</span>
+      </div>
+
+      <div class="qActions">
+        <button class="mini primary" data-action="check">✅ ตรวจคำตอบ</button>
+        <button class="mini" data-action="reset">🔄 ล้าง/เริ่มใหม่</button>
+      </div>
+
+      <div class="result" data-role="result"></div>
+
+      <!-- ✅ answer kept hidden for checking -->
+      <template data-role="answer">${escapeHtml(q.answer)}</template>
+    </div>
+  `;
+}
+
+function bindOrderEvents(tenseId){
+  const cards = document.querySelectorAll(`.qCard[data-qid^="${tenseId}_q"]`);
+  cards.forEach(card=>{
+    const wordsEl = card.querySelector('[data-role="words"]');
+    const buildEl = card.querySelector('[data-role="build"]');
+    const resultEl = card.querySelector('[data-role="result"]');
+    const ans = card.querySelector('[data-role="answer"]').innerHTML;
+
+    function setEmptyHint(){
+      if(buildEl.querySelectorAll(".chipBuilt").length===0){
+        buildEl.innerHTML = `<span class="hint">คลิกคำเพื่อสร้างประโยค...</span>`;
+      }
+    }
+    function hideResult(){ resultEl.className="result"; resultEl.style.display="none"; resultEl.textContent=""; }
+    function showGood(msg){ resultEl.style.display="block"; resultEl.className="result good"; resultEl.textContent=msg; }
+    function showBad(msg){ resultEl.style.display="block"; resultEl.className="result bad"; resultEl.textContent=msg; }
+
+    function addChip(word, sourceBtn){
+      const hint = buildEl.querySelector(".hint");
+      if(hint) hint.remove();
+
+      const chip = document.createElement("span");
+      chip.className = "chipBuilt";
+      chip.dataset.word = word;
+      chip.innerHTML = `${escapeHtml(word)} <button title="ลบคำนี้">✖</button>`;
+      chip.querySelector("button").onclick = ()=>{
+        chip.remove();
+        sourceBtn.classList.remove("used");
+        sourceBtn.style.pointerEvents = "";
+        setEmptyHint();
+        hideResult();
+      };
+      buildEl.appendChild(chip);
+    }
+
+    wordsEl.addEventListener("click", (e)=>{
+      const btn = e.target.closest(".wbtn");
+      if(!btn || btn.classList.contains("used")) return;
+      const word = btn.dataset.word;
+      btn.classList.add("used");
+      btn.style.pointerEvents = "none";
+      addChip(word, btn);
+      hideResult();
+    });
+
+    card.querySelector('[data-action="reset"]').onclick = ()=>{
+      [...wordsEl.querySelectorAll(".wbtn")].forEach(b=>{
+        b.classList.remove("used");
+        b.style.pointerEvents = "";
+      });
+      buildEl.innerHTML = `<span class="hint">คลิกคำเพื่อสร้างประโยค...</span>`;
+      hideResult();
+    };
+
+    card.querySelector('[data-action="check"]').onclick = ()=>{
+      const built = [...buildEl.querySelectorAll(".chipBuilt")].map(c=>c.dataset.word).join(" ");
+      if(norm(built).toLowerCase() === norm(ans).toLowerCase()){
+        showGood("🎉 ถูกต้องจ้า! เก่งมาก 💛");
+      }else{
+        showBad("😅 ยังไม่ตรง ลองเรียงใหม่อีกครั้งนะ");
+      }
+    };
+  });
+}
+
+function renderPanels(){
+  const t = TENSES[currentIndex];
+  const panels = $("panels");
+  panels.innerHTML = "";
+
+  function addPanel(key, html){
+    const div = document.createElement("div");
+    div.className = "panel" + (key===activeTab ? " active":"");
+    div.dataset.key = key;
+    div.innerHTML = html;
+    panels.appendChild(div);
+  }
+
+  const detail = STRUCTURE_DETAILS[t.id] || [];
+  addPanel("structure", `
+    <div class="kblock">
+      <h3>✅ โครงสร้างแบบละเอียด (พร้อมตัวอย่าง + แปลไทย)</h3>
+      <div class="formGrid">
+        ${detail.map(block=>`
+          <div class="formCard">
+            <div class="formHead">
+              <b>${escapeHtml(block.title)}</b>
+              <span class="badge">จำง่าย</span>
+            </div>
+            <div class="pattern">🔸 <span>${escapeHtml(block.pattern)}</span></div>
+            <div class="exWrap">
+              ${block.examples.map(ex=>`
+                <div class="exLine">
+                  <div class="en">✨ ${escapeHtml(ex.en)}</div>
+                  <div class="th">👉 ${escapeHtml(ex.th)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="kblock">
+      <h3>💡 ทริคจำเร็ว</h3>
+      <ul>
+        <li><b>ดู “กริยาช่วย” ก่อน</b> เช่น do/does, did, will, have/has, am/is/are</li>
+        <li><b>ดูรูปกริยา</b> V1 / V2 / V3 / V-ing ให้ตรงกับ tense นั้น ๆ</li>
+      </ul>
+    </div>
+  `);
+
+  addPanel("usage", `
+    <div class="kblock">
+      <h3>✅ การนำไปใช้ (Usage)</h3>
+      <ul>${t.usage.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+    </div>
+  `);
+
+  addPanel("ses", `
+    <div class="kblock">
+      <h3>✅ การเติม s/es & จุดจำสำคัญ</h3>
+      <ul>${t.ses.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>
+    </div>
+    ${t.id!=="present_simple" ? `
+      <div class="kblock">
+        <h3>⭐ หมายเหตุ</h3>
+        <p style="margin:0;color:var(--muted);font-weight:800;">
+          s/es ใช้เด่น ๆ ใน Present Simple เท่านั้น (เมื่อประธานเป็น he/she/it)
+        </p>
+      </div>` : ``}
+  `);
+
+  /* ✅ Markers show Thai translation under each */
+  addPanel("markers", `
+    <div class="kblock">
+      <h3>⏰ คำชี้บ่งกาล (Time Markers) ที่เจอบ่อย</h3>
+      <p style="margin:0;color:var(--muted);font-weight:800;">
+        เห็นคำพวกนี้ → เดา tense ได้เร็วขึ้น ✨
+      </p>
+      <div class="chips">
+        ${t.markers.map(m=>`
+          <span class="chipMark">
+            <span class="enMark">🟡 ${escapeHtml(m.en)}</span>
+            <span class="thMark">👉 ${escapeHtml(m.th)}</span>
+          </span>
+        `).join("")}
+      </div>
+    </div>
+  `);
+
+  addPanel("examples", `
+    <div class="kblock">
+      <h3>✅ ตัวอย่างประโยค (10 ประโยค) + คำแปลไทย</h3>
+      <div class="exList">
+        ${t.examples.map((ex,i)=>`
+          <div class="exItem">
+            <div class="en">${i+1}. ✨ ${escapeHtml(ex.en)}</div>
+            <div class="th">👉 ${escapeHtml(ex.th)}</div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `);
+
+  addPanel("order", `
+    <div class="kblock">
+      <h3>🎯 เกมเรียงประโยค (10 ข้อ)</h3>
+      <p style="margin:0;color:var(--muted);font-weight:800;">
+        วิธีเล่น: คลิกคำด้านล่างให้เรียงเป็นประโยค → กด “ตรวจคำตอบ”
+      </p>
+      <p style="margin:6px 0 0 0;color:var(--muted);font-weight:800;">
+        ✨ ไม่โชว์คำตอบเป้าหมายแล้ว เพื่อให้เด็กฝึกคิดเอง
+      </p>
+    </div>
+    ${t.orderQs.map((q,idx)=>renderOrderQuestion(t.id, idx, q)).join("")}
+    <p class="footerNote">Tip: คำในแต่ละข้อจะสุ่มตำแหน่งทุกครั้งที่เข้าใหม่ ✅</p>
+  `);
+
+  [...document.querySelectorAll(".tab")].forEach((btn,i)=>{
+    const key = TAB_DEFS[i].key;
+    btn.classList.toggle("active", key===activeTab);
+  });
+
+  bindOrderEvents(t.id);
+}
+
+function buildTOC(){
+  const toc = document.getElementById("toc");
+  toc.innerHTML = "";
+  TENSES.forEach((t,idx)=>{
+    const btn = document.createElement("button");
+    btn.innerHTML = `<span>📘 ${t.th}</span><span class="badge">${t.name}</span>`;
+    btn.onclick = ()=>{
+      activeTab = "structure";
+      showTense(idx);
+    };
+    toc.appendChild(btn);
+  });
+}
+
+document.getElementById("saveNameBtn").addEventListener("click", ()=>{
+  const name = document.getElementById("nameInput").value.trim();
+  if(!name){ alert("พิมพ์ชื่อก่อนน้า 😊"); return; }
+  localStorage.setItem("kp_reader_name", name);
+  setReaderNameUI();
+  alert("บันทึกชื่อแล้ว ✅");
+});
+
+document.getElementById("clearNameBtn").addEventListener("click", ()=>{
+  localStorage.removeItem("kp_reader_name");
+  setReaderNameUI();
+});
+
+document.getElementById("goHomeBtn").addEventListener("click", ()=>showHome());
+
+document.getElementById("prevTenseBtn").addEventListener("click", ()=>{
+  activeTab = "structure";
+  showTense(currentIndex - 1);
+});
+document.getElementById("nextTenseBtn").addEventListener("click", ()=>{
+  activeTab = "structure";
+  showTense(currentIndex + 1);
+});
+
+setReaderNameUI();
+buildTOC();
+</script>
+</body>
+</html>
